@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Материалы для студентов</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: auto; }
+        h1 { color: #2c3e50; text-align: center; }
+        .error-msg { background: #fee2e2; color: #b91c1c; padding: 12px; border-radius: 6px; text-align: center; margin-bottom: 15px; font-weight: bold; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 15px; }
+        .search-box input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; }
+        .search-box button { width: auto; padding: 10px 20px; }
+        .filters { text-align: center; margin-bottom: 20px; }
+        .filters a { text-decoration: none; padding: 8px 15px; margin: 4px; background: #e0e6ed; color: #333; border-radius: 6px; display: inline-block; }
+        .filters a.active { background: #2563eb; color: white; }
+        .card { background: white; padding: 15px 20px; margin-bottom: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+        .badge { background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .btn { display: inline-block; margin-top: 10px; padding: 6px 12px; background: #10b981; color: white; text-decoration: none; border-radius: 5px; font-size: 14px; }
+        .btn-del { background: #ef4444; margin-left: 8px; }
+        .add-form { background: white; padding: 20px; border-radius: 8px; margin-top: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+        .add-form input, .add-form select { width: 100%; padding: 8px; margin: 6px 0 12px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 5px; }
+        button { background: #2563eb; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; width: 100%; font-size: 16px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📚 Банк материалов для студентов</h1>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form method="GET" class="search-box">
+        {% if is_admin %}<input type="hidden" name="admin" value="{{ admin_pw }}">{% endif %}
+        <input type="hidden" name="subject" value="{{ selected }}">
+        <input type="text" name="q" value="{{ search }}" placeholder="Поиск по названию или описанию...">
+        <button type="submit">Найти</button>
+    </form>
+
+    <div class="filters">
+        {% set suffix = '&admin=' + admin_pw if is_admin else '' %}
+        <a href="/?subject=Все{{ suffix }}" class="{{ 'active' if selected == 'Все' else '' }}">Все предметы</a>
+        <a href="/?subject=Python{{ suffix }}" class="{{ 'active' if selected == 'Python' else '' }}">Python</a>
+        <a href="/?subject=Linux{{ suffix }}" class="{{ 'active' if selected == 'Linux' else '' }}">Linux</a>
+        <a href="/?subject=Математика{{ suffix }}" class="{{ 'active' if selected == 'Математика' else '' }}">Математика</a>
+    </div>
+
+    {% for item in materials %}
+    <div class="card">
+        <span class="badge">{{ item.subject }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.desc }}</p>
+        <a href="{{ item.link }}" target="_blank" class="btn">Открыть материал →</a>
+        {% if is_admin %}
+        <a href="/delete/{{ item.id }}?pw={{ admin_pw }}" class="btn btn-del">Удалить</a>
+        {% endif %}
+    </div>
+    {% else %}
+    <p style="text-align: center; color: #666;">Ничего не найдено 😔</p>
+    {% endfor %}
+
+    {% if is_admin %}
+    <form method="POST" class="add-form">
+        <h3>🔒 Панель администратора: Добавить материал</h3>
+        <select name="subject">
+            <option value="Python">Python</option>
+            <option value="Linux">Linux</option>
+            <option value="Математика">Математика</option>
+        </select>
+        <input type="text" name="title" placeholder="Название конспекта или статьи" required>
+        <input type="text" name="desc" placeholder="Краткое описание" required>
+        <input type="url" name="link" placeholder="Ссылка (https://...)" required>
+        <input type="hidden" name="password" value="{{ admin_pw }}">
+        <button type="submit">Добавить на сайт</button>
+    </form>
+    {% endif %}
+</div>
+</body>
+</html>
