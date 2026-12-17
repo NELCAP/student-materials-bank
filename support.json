@@ -1,0 +1,39 @@
+[
+    {
+        "student_id": "1ce8a726-740d-4298-bd2b-4088c8626e2f",
+        "messages": [
+            {
+                "sender": "student",
+                "text": "звавр"
+            },
+            {
+                "sender": "admin",
+                "text": "воыаовыапывп"
+            },
+            {
+                "sender": "admin",
+                "text": "вап"
+            },
+            {
+                "sender": "student",
+                "text": "sdg"
+            },
+            {
+                "sender": "student",
+                "text": "dfgfdg"
+            },
+            {
+                "sender": "admin",
+                "text": "D"
+            },
+            {
+                "sender": "student",
+                "text": "sdfsdf"
+            },
+            {
+                "sender": "student",
+                "text": "dsafsd\nsdfsd"
+            }
+        ]
+    }
+]

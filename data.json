@@ -1,0 +1,30 @@
+[
+    {
+        "id": 1,
+        "subject": "Python",
+        "title": "Шпаргалка по условиям и циклам",
+        "desc": "Краткий разбор if, elif, else, for и while к зачёту.",
+        "link": "https://pythonworld.ru"
+    },
+    {
+        "id": 2,
+        "subject": "Linux",
+        "title": "Команды терминала Linux",
+        "desc": "Шпаргалка по базовым командам.",
+        "link": "https://timeweb.cloud"
+    },
+    {
+        "id": 3,
+        "subject": "Математика",
+        "title": "Формулы по высшей математике",
+        "desc": "Основные таблицы производных и интегралов.",
+        "link": "https://mathprofi.ru"
+    },
+    {
+        "id": 4,
+        "subject": "Python",
+        "title": "Где программировать?",
+        "desc": "Visual Studio Code программа для написания кода ",
+        "link": "https://code.visualstudio.com/"
+    }
+]
